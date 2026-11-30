@@ -77,6 +77,13 @@
       .points, .metrics, .pair { grid-template-columns:1fr; }
       iframe { height:460px; }
     }
+
+    /* bilingual video switch */
+    .lang-switch { display:flex; gap:8px; margin:0 0 14px; }
+    .lang-btn { font:inherit; font-size:.86rem; font-weight:700; padding:7px 16px; border-radius:999px;
+                border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
+    .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
+    .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
 </style>
 </head>
 <body>
@@ -103,15 +110,28 @@
 
 <main class="wrap">
   <section id="video">
-    <figure>
-      <div class="video-frame">
-        <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="GAQA 中文讲解视频">
-          <source src="media/gaqa-4k.mp4" type="video/mp4">
-          你的浏览器不支持 video 标签，可以直接下载 <a href="media/gaqa-4k.mp4">MP4 文件</a>。
-        </video>
-      </div>
-      <figcaption>中文讲解（4K，3 分 09 秒）：从 MLaaS 的查询接口讲到多目标建模、PSO-Jump 与查询成本。</figcaption>
-    </figure>
+  <div class="lang-switch" role="tablist" aria-label="视频语言 / video language">
+    <button type="button" class="lang-btn active" data-lang="zh" role="tab" aria-selected="true">中文</button>
+    <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
+  </div>
+  <figure class="video-block" data-lang="zh">
+    <div class="video-frame">
+      <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="中文讲解视频">
+        <source src="media/gaqa-zh.mp4" type="video/mp4">
+        你的浏览器不支持 video 标签，可以直接下载 <a href="media/gaqa-zh.mp4">MP4 文件</a>。
+      </video>
+    </div>
+    <figcaption>中文讲解（4K，3 分 12 秒）：防御型 DNN 的查询预算怎么省，多目标优化如何同时压成功率、扰动量和查询次数。</figcaption>
+  </figure>
+  <figure class="video-block" data-lang="en" hidden>
+    <div class="video-frame">
+      <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="Video explainer in English">
+        <source src="media/gaqa-en.mp4" type="video/mp4">
+        你的浏览器不支持 video 标签，可以直接下载 <a href="media/gaqa-en.mp4">MP4 文件</a>。
+      </video>
+    </div>
+    <figcaption>English narration (4K, 3 min 12 s): saving the query budget against defensive DNNs, and how the multiobjective search trades success rate, perturbation size and query count.</figcaption>
+  </figure>
   </section>
 
   <section id="abstract">
