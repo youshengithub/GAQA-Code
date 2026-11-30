@@ -2,6 +2,7 @@
 
 本仓库是以下论文的官方实现：
 
+**[项目主页](https://youshengithub.github.io/GAQA-Code/) · [中文讲解视频](https://youshengithub.github.io/GAQA-Code/#video) · [论文 PDF](https://youshengithub.github.io/GAQA-Code/paper.pdf)**
 > **Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization**
 > Wei Jiang, Shen You, Jinyu Zhan, Xupeng Wang, Hong Lei, Deepak Adhikari
 > *IEEE Transactions on Evolutionary Computation*, vol. 27, no. 4, pp. 832–847, Aug. 2023

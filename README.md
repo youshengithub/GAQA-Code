@@ -7,6 +7,8 @@ Official implementation of
 > *IEEE Transactions on Evolutionary Computation*, vol. 27, no. 4, pp. 832–847, Aug. 2023
 > DOI: [10.1109/TEVC.2022.3231460](https://doi.org/10.1109/TEVC.2022.3231460) · [IEEE Xplore](https://ieeexplore.ieee.org/document/9997094/)
 
+**[Project page](https://youshengithub.github.io/GAQA-Code/) · [Video explainer](https://youshengithub.github.io/GAQA-Code/#video) · [Paper PDF](https://youshengithub.github.io/GAQA-Code/paper.pdf)**
+
 `QGD` is the name of this release; the framework is called **GAQA** in the paper.
 The repository contains one attack interface and nothing else: give it a batch of
 images and it returns the adversarial examples together with the query cost.
