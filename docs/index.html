@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="GAQA：面向防御型 DNN 的多目标高效查询对抗样本生成，IEEE TEVC 2023 论文配套页与中文讲解视频。">
+<meta name="description" content="Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization — project page with the paper, code and a 4K explainer.">
 <meta name="theme-color" content="#101a23">
-<title>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization · GAQA</title>
+<title>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization · gaqa</title>
 <style>
     :root { color-scheme: light; --text:#13242e; --muted:#4c6169; --paper:#f5f5ef; --dark:#101a23;
             --mint:#a4ead3; --border:#d8ded7; --key:#ffb781; --tint:#f7eadd; --deep:#874919; }
@@ -84,119 +84,91 @@
                 border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
     .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
     .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
+
+    nav .lang { margin-left:14px; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
+                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
+
+    nav .lang { margin-left:14px; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
+                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
 </style>
 </head>
 <body>
 <header class="mast">
-  <nav class="wrap" aria-label="站点导航">
+  <nav class="wrap" aria-label="Site navigation">
     <a class="brand" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
     <div class="links">
-      <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a><a href="#paper">论文</a>
+      <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
     </div>
+    <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
   </nav>
   <div class="wrap">
-    <p class="venue">IEEE Transactions on Evolutionary Computation · Vol. 27, No. 4, pp. 832–847 · 2023 · SCI Q1</p>
+    <p class="venue">IEEE Transactions on Evolutionary Computation · 2023 · SCI Q1</p>
     <h1>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization</h1>
-    <p class="zh">面向防御型 DNN 的多目标高效查询对抗样本生成</p>
+    <p class="zh">Breaking defensive DNNs with as few queries as possible, without giving up success rate</p>
     <p class="authors">Wei Jiang, Shen You, Jinyu Zhan, Xupeng Wang, Hong Lei, Deepak Adhikari</p>
-    <p class="affil">University of Electronic Science and Technology of China · City University of Hong Kong</p>
+    <p class="affil">Shenzhen University · City University of Hong Kong</p>
     <div class="cta">
-      <a class="btn primary" href="#video">观看讲解 <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="paper.pdf">论文 PDF</a>
-      <a class="btn" href="https://github.com/youshengithub/GAQA-Code">代码仓库</a>
+      <a class="btn primary" href="#video">Watch the explainer <span aria-hidden="true">↓</span></a>
+      <a class="btn" href="paper.pdf">Paper PDF</a>
+      <a class="btn" href="https://github.com/youshengithub/GAQA-Code">Code</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section id="video">
-  <div class="lang-switch" role="tablist" aria-label="视频语言 / video language">
-    <button type="button" class="lang-btn active" data-lang="zh" role="tab" aria-selected="true">中文</button>
-    <button type="button" class="lang-btn" data-lang="en" role="tab" aria-selected="false">English</button>
-  </div>
-  <figure class="video-block" data-lang="zh">
-    <div class="video-frame">
-      <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="中文讲解视频">
-        <source src="media/gaqa-zh.mp4" type="video/mp4">
-        你的浏览器不支持 video 标签，可以直接下载 <a href="media/gaqa-zh.mp4">MP4 文件</a>。
-      </video>
-    </div>
-    <figcaption>中文讲解（4K，3 分 12 秒）：防御型 DNN 的查询预算怎么省，多目标优化如何同时压成功率、扰动量和查询次数。</figcaption>
-  </figure>
-  <figure class="video-block" data-lang="en" hidden>
-    <div class="video-frame">
-      <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="Video explainer in English">
-        <source src="media/gaqa-en.mp4" type="video/mp4">
-        你的浏览器不支持 video 标签，可以直接下载 <a href="media/gaqa-en.mp4">MP4 文件</a>。
-      </video>
-    </div>
-    <figcaption>English narration (4K, 3 min 12 s): saving the query budget against defensive DNNs, and how the multiobjective search trades success rate, perturbation size and query count.</figcaption>
-  </figure>
+    <figure>
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="4K explainer in English">
+          <source src="media/gaqa-en.mp4" type="video/mp4">
+          Your browser does not support the video tag; you can download the <a href="media/gaqa-en.mp4">MP4 file</a>.
+        </video>
+      </div>
+      <figcaption>English narration (4K, 3 min 12 s). The <a href="zh.html">Chinese version</a> carries the same explainer with Mandarin narration.</figcaption>
+    </figure>
   </section>
 
   <section id="abstract">
-    <h2>研究简介</h2>
-    <p class="body">部署中的分类器是一个查询接口：你发一张图，它回每个类的置信度。拿不到梯度，也不知道架构、权重，更不知道服务端有没有做对抗训练、梯度掩蔽或输入变换。</p><p class="body">GAQA 把攻击写成多目标优化：扰动幅度、攻击是否成功、查询成本同时优化。PSO-Jump 负责跳出局部最优，参数随搜索阶段自适应调整，从而在有限查询预算内拿到对抗样本。</p>
-    <details>
-      <summary>英文摘要</summary>
-      <p>A deployed classifier returns only confidence values, may be adversarially trained, gradient-masked or wrapped in input transformations. GAQA casts the attack as a multi-objective problem over perturbation size, success and query cost, and solves it with an adaptive PSO variant that jumps out of local optima.</p>
-    </details>
+    <h2>Overview</h2>
+    <p class="body">Defensive DNNs make gradients useless on purpose: they obfuscate them, or they only return a label. GAQA treats the attack as a multiobjective problem — maximise success, minimise perturbation, minimise queries — and solves it with an evolutionary loop that spends queries where they change the Pareto front.</p>
+    <p class="body">A block-level crossover keeps perturbations spatially coherent, PSO-style jumps escape the flat regions that defensive models create, and the population adapts its own parameters when progress stalls.</p>
   </section>
 
   <section id="method">
-    <h2>方法</h2>
-    <p class="body">三个目标互相牵制：改得越少越隐蔽，查询越少越省钱，但两者都会压低成功率。</p>
-    <div class="points"><div><strong>多目标建模</strong><p>把扰动幅度、攻击成功与查询次数写进同一个目标向量，按 Pareto 支配关系筛选候选。</p></div><div><strong>PSO-Jump</strong><p>粒子群陷入局部最优时按概率重置位置，避免把预算耗在同一个失败方向上。</p></div><div><strong>参数自适应</strong><p>按搜索阶段调整惯性权重与学习因子，前期探索、后期收敛。</p></div></div>
+    <h2>Method</h2>
+    <div class="points">
+        <div><strong>Three objectives</strong><p>Success rate, perturbation size and query count are optimised together; the reported operating points come from the resulting front, not from a single weighted sum.</p></div>
+        <div><strong>Block crossover and PSO jumps</strong><p>Crossover moves coherent image blocks rather than pixels, and a PSO-style jump relocates the population when defensive models flatten the landscape.</p></div>
+        <div><strong>Adaptive parameters</strong><p>Step size, population spread and mutation rate adapt to the observed progress, which is what keeps the query count in the hundreds rather than the thousands.</p></div>
+    </div>
     <figure>
-      <img class="fig" src="figures/fig2_framework.png" alt="GAQA 框架" loading="lazy">
-      <figcaption>图 2　整体框架：查询接口返回置信度，多目标搜索在扰动幅度与查询成本之间权衡。</figcaption>
+      <img class="fig" src="figures/fig2_framework.png" alt="">
+      <figcaption>Fig. 2. The framework: block-level evolution proposes candidates, the defensive model answers, and the front is updated under a query budget.</figcaption>
     </figure>
   </section>
 
   <section id="results">
-    <h2>主要结果</h2>
-    <div class="metrics"><div class="metric"><b>100%</b><span>三个基准上的攻击成功率</span></div><div class="metric"><b>52.95%</b><span>无防御模型上相对已有黑盒攻击的平均查询降幅</span></div><div class="metric"><b>70.92%</b><span>防御模型上的最高查询降幅</span></div></div>
-    <p class="body">在 CIFAR-10 的防御模型上，GAQA 取得最高攻击成功率的同时查询成本更低——黑盒候选方法的中位查询次数普遍在数千量级。</p>
+    <h2>Results</h2>
+    <p class="body">On CIFAR-10 defensive models (UD, WDM and ODE-based defences) GAQA reaches the highest attack success rate while staying cheaper than the black-box candidates, whose median query counts run into the thousands.</p>
+    <p class="body">The query advantage grows with the strength of the defence: the stronger the gradient obfuscation, the larger the gap in median queries.</p>
     <figure>
-      <img class="fig" src="figures/table3_cifar10.png" alt="CIFAR-10 防御模型上的攻击对比" loading="lazy">
-      <figcaption>表 III　CIFAR-10 三种防御（UD、WDM、ODEs）下的攻击对比：ASR、中位查询数 MQ、平均查询数 AQ、NED 与 MCSD。</figcaption>
+      <img class="fig" src="figures/table3_cifar10.png" alt="">
+      <figcaption>Table III. Attack comparison on CIFAR-10 defensive models: ASR, median queries (MQ), average queries (AQ) and normalised perturbation.</figcaption>
     </figure>
   </section>
 
   <section id="paper">
-    <h2>论文</h2>
-    <p class="body">论文发表于 IEEE Transactions on Evolutionary Computation（2023）。以下为作者接受的最终稿。</p>
+    <h2>Paper</h2>
     <div class="paper-actions">
-      <a href="paper.pdf">在线预览 / 下载 PDF</a>
+      <a href="paper.pdf">Read or download the PDF</a>
       <a href="https://doi.org/10.1109/TEVC.2022.3231460">DOI</a>
-      <a href="https://ieeexplore.ieee.org/document/9997094">IEEE Xplore</a>
     </div>
-    <iframe src="paper.pdf" title="GAQA 论文 PDF" loading="lazy"></iframe>
-    <p class="notice">© 2023 IEEE. 本页提供的 PDF 为作者接受稿，仅用于学术交流；正式版本请以 IEEE Xplore 为准。</p>
-  </section>
-
-  <section id="cite">
-    <h2>引用</h2>
-    <pre>@article{jiang2023query,
-  title   = {Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization},
-  author  = {Jiang, Wei and You, Shen and Zhan, Jinyu and Wang, Xupeng and Lei, Hong and Adhikari, Deepak},
-  journal = {IEEE Transactions on Evolutionary Computation},
-  volume  = {27},
-  number  = {4},
-  pages   = {832--847},
-  year    = {2023},
-  doi     = {10.1109/TEVC.2022.3231460}
-}</pre>
+    <p class="notice">The PDF is the author's copy. Where a publisher version exists, cite that one.</p>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>GAQA · IEEE TEVC 2023</span>
-    <span><a href="https://youshengithub.github.io/">个人主页</a> ·
-          <a href="https://youshengithub.github.io/research-demos/">全部研究演示</a> ·
-          <a href="https://github.com/youshengithub/GAQA-Code">代码</a></span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>Shen You · gaqa</span><a href="https://youshengithub.github.io/">Back to the homepage ↑</a></div></footer>
 </body>
 </html>

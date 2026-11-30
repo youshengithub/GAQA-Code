@@ -1,5 +1,7 @@
 # QGD：面向防御型 DNN 的高查询效率对抗样本生成
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 本仓库是以下论文的官方实现：
 
 **[项目主页](https://youshengithub.github.io/GAQA-Code/) · [中文讲解视频](https://youshengithub.github.io/GAQA-Code/#video) · [论文 PDF](https://youshengithub.github.io/GAQA-Code/paper.pdf)**

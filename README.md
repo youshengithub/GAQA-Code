@@ -1,5 +1,7 @@
 # QGD: Query-Efficient Generation of Adversarial Examples for Defensive DNNs
 
+**[English](README.md) · [中文](README.zh-CN.md)**
+
 Official implementation of
 
 > **Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization**
