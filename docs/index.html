@@ -1,174 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization — project page with the paper, code and a 4K explainer.">
-<meta name="theme-color" content="#101a23">
-<title>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization · gaqa</title>
-<style>
-    :root { color-scheme: light; --text:#13242e; --muted:#4c6169; --paper:#f5f5ef; --dark:#101a23;
-            --mint:#a4ead3; --border:#d8ded7; --key:#ffb781; --tint:#f7eadd; --deep:#874919; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin:0; background:var(--paper); color:var(--text);
-           font:17px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif; }
-    a { color:inherit; }
-    a:focus-visible, video:focus-visible { outline:3px solid #049b76; outline-offset:4px; }
-    .wrap { width:min(1040px, calc(100% - 56px)); margin-inline:auto; }
-    header.mast { background:var(--dark); color:#f8f9f4; padding-bottom:58px; }
-    nav { display:flex; align-items:center; justify-content:space-between; gap:16px;
-          min-height:64px; border-bottom:1px solid #2b3d44; font-size:.92rem; }
-    nav .brand { font-weight:750; letter-spacing:.01em; text-decoration:none; }
-    nav .brand span { color:#a8bdb8; font-size:.84rem; margin-left:9px; font-weight:500; }
-    nav .links { display:flex; gap:clamp(14px,3vw,30px); color:#c9d8d5; }
-    nav .links a { text-decoration:none; }
-    nav .links a:hover, footer a:hover { color:var(--mint); }
-    .venue { display:inline-block; margin-top:46px; padding:5px 13px; border-radius:999px;
-             background:color-mix(in srgb, var(--key) 16%, transparent);
-             border:1px solid color-mix(in srgb, var(--key) 42%, transparent);
-             color:var(--key); font-size:.79rem; font-weight:720; letter-spacing:.02em; }
-    h1 { font-size:clamp(1.85rem,4.1vw,2.95rem); line-height:1.22; letter-spacing:-.035em;
-         margin:18px 0 10px; max-width:24ch; }
-    .zh { font-size:clamp(1.02rem,1.9vw,1.26rem); color:#c6d5d2; margin:0 0 20px; }
-    .authors { color:#a9bdb9; font-size:.94rem; max-width:78ch; margin:0 0 8px; }
-    .affil { color:#7e948f; font-size:.85rem; margin:0; }
-    .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
-    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px;
-           font-weight:720; font-size:.93rem; border:1px solid #3a4d54; color:#e9f2ef;
-           text-decoration:none; }
-    .btn.primary { background:var(--mint); color:#0c2521; border-color:transparent; }
-    .btn:hover { border-color:var(--mint); }
-    main { padding:52px 0 72px; }
-    section { margin-bottom:56px; scroll-margin-top:24px; }
-    h2 { font-size:1.42rem; letter-spacing:-.02em; margin:0 0 16px; display:flex; align-items:center; gap:11px; }
-    h2::before { content:""; width:9px; height:21px; background:var(--key); border-radius:2px; }
-    p.body { color:var(--muted); margin:0 0 14px; }
-    figure { margin:0; }
-    .video-frame { border:1px solid var(--border); border-radius:14px; overflow:hidden; background:#0f1a21; }
-    video { display:block; width:100%; aspect-ratio:16/9; background:#0f1a21; }
-    figcaption { font-size:.85rem; color:var(--muted); margin-top:10px; }
-    .points { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 8px; }
-    .points div { border:1px solid var(--border); border-radius:12px; padding:15px 17px; background:#fdfdf9; }
-    .points strong { display:block; color:var(--deep); font-size:.94rem; margin-bottom:6px; }
-    .points p { margin:0; font-size:.89rem; color:var(--muted); line-height:1.6; }
-    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 26px; }
-    .metric { background:var(--tint); border-radius:12px; padding:15px 17px; }
-    .metric b { display:block; font-size:clamp(1.45rem,2.8vw,2rem); letter-spacing:-.03em;
-                color:var(--deep); line-height:1.15; }
-    .metric span { font-size:.85rem; color:var(--muted); }
-    img.fig { width:100%; display:block; border:1px solid var(--border); border-radius:12px; background:#fff; }
-    .pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    iframe { width:100%; height:720px; border:1px solid var(--border); border-radius:12px; background:#fff; }
-    .paper-actions { display:flex; gap:18px; flex-wrap:wrap; margin:14px 0 16px; font-size:.9rem; font-weight:700; }
-    .paper-actions a { color:var(--deep); }
-    .notice { font-size:.8rem; color:#7a8d92; border-left:3px solid var(--border); padding-left:12px; }
-    pre { background:#0f1a21; color:#d8e6e2; padding:18px 20px; border-radius:12px;
-          overflow:auto; font-size:.8rem; line-height:1.6; }
-    details { margin-top:12px; }
-    summary { cursor:pointer; color:var(--deep); font-weight:680; font-size:.91rem; }
-    details p { color:var(--muted); font-size:.92rem; }
-    footer { background:var(--dark); color:#c9d8d5; font-size:.84rem; padding:24px 0; }
-    footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    footer a { color:#c9d8d5; text-decoration:none; }
-    @media (max-width:820px) {
-      .wrap { width:calc(100% - 34px); }
-      nav .links { display:none; }
-      .points, .metrics, .pair { grid-template-columns:1fr; }
-      iframe { height:460px; }
-    }
-
-    /* bilingual video switch */
-    .lang-switch { display:flex; gap:8px; margin:0 0 14px; }
-    .lang-btn { font:inherit; font-size:.86rem; font-weight:700; padding:7px 16px; border-radius:999px;
-                border:1px solid var(--border); background:#fdfdf9; color:var(--muted); cursor:pointer; }
-    .lang-btn:hover { border-color:var(--deep); color:var(--deep); }
-    .lang-btn.active { background:var(--deep); border-color:var(--deep); color:#fff; }
-
-    nav .lang { margin-left:auto; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
-                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
-    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
-
-    nav .lang { margin-left:auto; padding:5px 13px; border-radius:999px; border:1px solid #3a4d54;
-                color:#c9d8d5; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
-    nav .lang:hover { color:var(--mint); border-color:var(--mint); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Against a defended classifier you cannot read gradients, and every query is metered. GAQA treats the attack as three objectives at once — succeed, sta">
+  <title>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multi-Objective Optimization · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="mast">
-  <nav class="wrap" aria-label="Site navigation">
-    <a class="brand" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
-    <div class="links">
-      <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#paper">Paper</a>
-    </div>
-    <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
-  </nav>
-  <div class="wrap">
-    <p class="venue">IEEE Transactions on Evolutionary Computation · 2023 · SCI Q1</p>
-    <h1>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multiobjective Optimization</h1>
-    <p class="zh">Breaking defensive DNNs with as few queries as possible, without giving up success rate</p>
-    <p class="authors">Wei Jiang, Shen You, Jinyu Zhan, Xupeng Wang, Hong Lei, Deepak Adhikari</p>
-    <p class="affil">Shenzhen University · City University of Hong Kong</p>
-    <div class="cta">
-      <a class="btn primary" href="#video">Watch the explainer <span aria-hidden="true">↓</span></a>
-      <a class="btn" href="paper.pdf">Paper PDF</a>
-      <a class="btn" href="https://github.com/youshengithub/GAQA-Code">Code</a>
-    </div>
-  </div>
-</header>
+<body class="orange">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links"><a href="#video">Video</a><a href="#background">Background</a><a href="#method">Method</a><a href="#results">Results</a></div>
+      <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">IEEE TEVC 2023</p>
+      <h1>Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multi-Objective Optimization</h1>
+      <p class="lead">Against a defended classifier you cannot read gradients, and every query is metered. GAQA treats the attack as three objectives at once — succeed, stay small, stay cheap — and jumps out of local optima with a particle-swarm step.</p>
+      <p class="byline">Wei Jiang, Shen You, Jinyu Zhan, Xupeng Wang, Hong Lei, Deepak Adhikari · IEEE Transactions on Evolutionary Computation (student first author)</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">Watch the explainer ↓</a>
+        <a class="btn" href="https://github.com/youshengithub/GAQA-Code">Code</a>
+        <a class="btn" href="https://ieeexplore.ieee.org/document/9988479">Paper</a>
 
-<main class="wrap">
-  <section id="video">
-    <figure>
-      <div class="video-frame">
-        <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="4K explainer in English">
-          <source src="media/gaqa-en.mp4" type="video/mp4">
-          Your browser does not support the video tag; you can download the <a href="media/gaqa-en.mp4">MP4 file</a>.
-        </video>
       </div>
-      <figcaption>English narration (4K, 3 min 12 s). The <a href="zh.html">Chinese version</a> carries the same explainer with Mandarin narration.</figcaption>
-    </figure>
-  </section>
+    </section>
+  </header>
 
-  <section id="abstract">
-    <h2>Overview</h2>
-    <p class="body">Defensive DNNs make gradients useless on purpose: they obfuscate them, or they only return a label. GAQA treats the attack as a multiobjective problem — maximise success, minimise perturbation, minimise queries — and solves it with an evolutionary loop that spends queries where they change the Pareto front.</p>
-    <p class="body">A block-level crossover keeps perturbations spatially coherent, PSO-style jumps escape the flat regions that defensive models create, and the population adapts its own parameters when progress stalls.</p>
-  </section>
+  <main class="wrap">
+    <section id="video">
+      <div class="sec-head"><span class="num">01</span><h2>The 4K explainer</h2><p>Four minutes, English narration.</p></div>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/gaqa.webp" aria-label="Query-Efficient Generation of Adversarial Examples for Defensive DNNs via Multi-Objective Optimization">
+            <source src="media/gaqa-en.mp4" type="video/mp4">
+            Your browser cannot play the video; download the <a href="media/gaqa-en.mp4">MP4</a>.
+          </video>
+        </div>
+      </figure>
+    </section>
 
-  <section id="method">
-    <h2>Method</h2>
-    <div class="points">
-        <div><strong>Three objectives</strong><p>Success rate, perturbation size and query count are optimised together; the reported operating points come from the resulting front, not from a single weighted sum.</p></div>
-        <div><strong>Block crossover and PSO jumps</strong><p>Crossover moves coherent image blocks rather than pixels, and a PSO-style jump relocates the population when defensive models flatten the landscape.</p></div>
-        <div><strong>Adaptive parameters</strong><p>Step size, population spread and mutation rate adapt to the observed progress, which is what keeps the query count in the hundreds rather than the thousands.</p></div>
+    <section id="background">
+      <div class="sec-head"><span class="num">02</span><h2>Why this is hard</h2><p>The problem the paper is aimed at.</p></div>
+      <div class="two-col">
+        <div>        <p class="body">Defensive models are built so that gradients stop being useful: obfuscated gradients, distillation, input transforms, adversarial training. A black-box attacker only sees the predicted label, so the real budget is the number of queries, not the number of gradient steps.</p>
+        <p class="body">Optimising success alone burns queries; optimising perturbation size alone fails outright. The three quantities conflict, and collapsing them into one weighted sum hides exactly the trade-off a practitioner needs to see.</p></div>
+        <div class="callout">Three objectives, reported as a front rather than a single score: effectiveness, evasiveness, and coverage of the input space.</div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="sec-head"><span class="num">03</span><h2>How it works</h2><p>A genetic search with three operators built for images, plus a jump when it stalls.</p></div>
+      <figure class="fig-lg">
+        <img src="figures/fig2_framework.png" alt="Query-Efficient Generation of Adversaria" loading="lazy">
+        <figcaption>Framework: the multi-objective GA loop, with block crossover, mutation and the PSO jump.</figcaption>
+      </figure>
+      <div class="steps" style="margin-top:22px;">
+<div class="step"><strong>Formulate, don't scalarise</strong><p>Effectiveness, evasiveness and coverage stay separate objectives; the result is a set of candidates rather than one number to tune.</p></div>
+<div class="step"><strong>Block-level and pixel-level crossover</strong><p>Perturbations are inherited in spatial blocks, which preserves structures that already work; pixel-level crossover refines the boundary.</p></div>
+<div class="step"><strong>Direction-driven reproduction</strong><p>New candidates are produced along the direction that reduced the loss before, instead of uniformly at random.</p></div>
+<div class="step"><strong>PSO jump</strong><p>When the population stops improving, a particle-swarm step relocates it. This is what recovers the defended cases.</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <table class="kv kv-wide">
+          <tr><th>Datasets</th><td>CIFAR-10, CIFAR-100, ImageNet</td></tr>
+          <tr><th>Victims</th><td>Non-defensive: MLP-Mixer, Swin, ResNet. Defensive: UD, WDM, ODEs, LTD, FDA, TLM, RAT</td></tr>
+          <tr><th>Baselines</th><td>APGD-CE, ZOO, Square Attack, DeepFool, GenAttack</td></tr>
+          <tr><th>Metrics</th><td>ASR, average queries (AQ), maximum queries (MQ), runtime</td></tr>
+          <tr><th>Setting</th><td>Black-box, label-only</td></tr>
+      </table>
+      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>Query cost against the black-box baselines. White-box methods are shown for reference; they see gradients and are not the comparison that matters.</caption>
+              <thead><tr><th>Setting</th><th>ASR</th><th>Query change</th><th>Note</th></tr></thead>
+              <tbody>
+            <tr><td>Non-defensive models</td><td class="best">100%</td><td class="best">−52.95%</td><td>vs. black-box baselines</td></tr>
+            <tr><td>Defensive models</td><td class="best">100%</td><td class="best">up to −70.92%</td><td>vs. ZOO / Square / GenAttack</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>What the three objectives buy on defended models, measured against the black-box baselines.</caption>
+              <thead><tr><th>Metric</th><th>Change</th><th>Interpretation</th></tr></thead>
+              <tbody>
+            <tr><td>ASR</td><td class="best">+28.94%</td><td>higher is better</td></tr>
+            <tr><td>Average queries</td><td class="best">−70.92%</td><td>fewer calls to the victim</td></tr>
+            <tr><td>Maximum queries</td><td>−69.21%</td><td>the worst case shrinks too</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      <div class="gallery" style="margin-top:30px;">
+        <figure><img src="figures/fig3_block_crossover.png" alt="" loading="lazy"><figcaption>Block-level crossover: two parents exchange spatial regions instead of individual pixels.</figcaption></figure>
+        <figure><img src="figures/fig4_pso_jump.png" alt="" loading="lazy"><figcaption>The PSO jump. Without it the population sits in a local optimum and the query budget is spent going nowhere.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="takeaways">
+      <div class="sec-head"><span class="num">05</span><h2>What to take away</h2><p>Three points, in plain terms.</p></div>
+      <div class="takeaways">
+        <div class="take"><b>100% ASR, fewer queries</b><p>52.95% fewer queries on undefended models, up to 70.92% on defended ones, with no loss in success.</p></div>
+        <div class="take"><b>The jump is what beats defences</b><p>On obfuscated-gradient models the GA alone stalls; the PSO step is the difference.</p></div>
+        <div class="take"><b>White-box is not the target</b><p>APGD-CE needs far fewer queries but a third fewer successes on ODEs — it is solving a different problem.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Shen You · Research demos</span>
+      <a href="https://youshengithub.github.io/research-demos/">Back to the demos ↑</a>
     </div>
-    <figure>
-      <img class="fig" src="figures/fig2_framework.png" alt="">
-      <figcaption>Fig. 2. The framework: block-level evolution proposes candidates, the defensive model answers, and the front is updated under a query budget.</figcaption>
-    </figure>
-  </section>
-
-  <section id="results">
-    <h2>Results</h2>
-    <p class="body">On CIFAR-10 defensive models (UD, WDM and ODE-based defences) GAQA reaches the highest attack success rate while staying cheaper than the black-box candidates, whose median query counts run into the thousands.</p>
-    <p class="body">The query advantage grows with the strength of the defence: the stronger the gradient obfuscation, the larger the gap in median queries.</p>
-    <figure>
-      <img class="fig" src="figures/table3_cifar10.png" alt="">
-      <figcaption>Table III. Attack comparison on CIFAR-10 defensive models: ASR, median queries (MQ), average queries (AQ) and normalised perturbation.</figcaption>
-    </figure>
-  </section>
-
-  <section id="paper">
-    <h2>Paper</h2>
-    <div class="paper-actions">
-      <a href="paper.pdf">Read or download the PDF</a>
-      <a href="https://doi.org/10.1109/TEVC.2022.3231460">DOI</a>
-    </div>
-    <p class="notice">The PDF is the author's copy. Where a publisher version exists, cite that one.</p>
-  </section>
-</main>
-
-<footer><div class="wrap"><span>Shen You · gaqa</span><a href="https://youshengithub.github.io/">Back to the homepage ↑</a></div></footer>
+  </footer>
 </body>
 </html>
