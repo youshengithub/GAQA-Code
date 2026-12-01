@@ -65,7 +65,7 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <div class="sec-head"><span class="num">04</span><h2>What the experiments show</h2><p>Results exactly as printed in the paper.</p></div>
       <table class="kv kv-wide">
           <tr><th>Datasets</th><td>CIFAR-10, CIFAR-100, ImageNet</td></tr>
           <tr><th>Victims</th><td>Non-defensive: MLP-Mixer, Swin, ResNet. Defensive: UD, WDM, ODEs, LTD, FDA, TLM, RAT</td></tr>
@@ -73,27 +73,24 @@
           <tr><th>Metrics</th><td>ASR, average queries (AQ), maximum queries (MQ), runtime</td></tr>
           <tr><th>Setting</th><td>Black-box, label-only</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Query cost against the black-box baselines. White-box methods are shown for reference; they see gradients and are not the comparison that matters.</caption>
-              <thead><tr><th>Setting</th><th>ASR</th><th>Query change</th><th>Note</th></tr></thead>
-              <tbody>
-            <tr><td>Non-defensive models</td><td class="best">100%</td><td class="best">−52.95%</td><td>vs. black-box baselines</td></tr>
-            <tr><td>Defensive models</td><td class="best">100%</td><td class="best">up to −70.92%</td><td>vs. ZOO / Square / GenAttack</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>What the three objectives buy on defended models, measured against the black-box baselines.</caption>
-              <thead><tr><th>Metric</th><th>Change</th><th>Interpretation</th></tr></thead>
-              <tbody>
-            <tr><td>ASR</td><td class="best">+28.94%</td><td>higher is better</td></tr>
-            <tr><td>Average queries</td><td class="best">−70.92%</td><td>fewer calls to the victim</td></tr>
-            <tr><td>Maximum queries</td><td>−69.21%</td><td>the worst case shrinks too</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“Our method can achieve an attack success rate of 100% with averagely 52.95% reduced queries in contrast to existing black-box attacks on nondefensive models.”</p>
+          <cite>Abstract</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“For defensive DNN models, our method can obtain top attack performance with the query reduction up to 70.92% comparing with the candidates.”</p>
+          <cite>Abstract</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“GAQA without Shuffle-based-crossover” drops to 92.60% ASR on WideResNet while the full method reaches 100.00% — the operator matters most.</p>
+          <cite>Table II</cite>
+        </blockquote>
+      </div>
+        <p class="q-note">The camera-ready PDF of this paper is not redistributed with the repository, so the numbers are quoted verbatim rather than re-typeset.</p>
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig3_block_crossover.png" alt="" loading="lazy"><figcaption>Block-level crossover: two parents exchange spatial regions instead of individual pixels.</figcaption></figure>
         <figure><img src="figures/fig4_pso_jump.png" alt="" loading="lazy"><figcaption>The PSO jump. Without it the population sits in a local optimum and the query budget is spent going nowhere.</figcaption></figure>

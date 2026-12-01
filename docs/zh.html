@@ -65,7 +65,7 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <div class="sec-head"><span class="num">04</span><h2>实验说明了什么</h2><p>结果均取自论文原文，未做二次加工。</p></div>
       <table class="kv kv-wide">
           <tr><th>数据集</th><td>CIFAR-10、CIFAR-100、ImageNet</td></tr>
           <tr><th>受害模型</th><td>无防御：MLP-Mixer、Swin、ResNet；有防御：UD、WDM、ODEs、LTD、FDA、TLM、RAT</td></tr>
@@ -73,27 +73,24 @@
           <tr><th>指标</th><td>ASR、平均查询数（AQ）、最大查询数（MQ）、运行时间</td></tr>
           <tr><th>设定</th><td>黑盒，只给标签</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>与黑盒基线的查询成本对比。白盒方法列出仅供参照 —— 它们能看梯度，不是真正的对照。</caption>
-              <thead><tr><th>设置</th><th>ASR</th><th>查询变化</th><th>说明</th></tr></thead>
-              <tbody>
-            <tr><td>Non-defensive models</td><td class="best">100%</td><td class="best">−52.95%</td><td>vs. black-box baselines</td></tr>
-            <tr><td>Defensive models</td><td class="best">100%</td><td class="best">up to −70.92%</td><td>vs. ZOO / Square / GenAttack</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>在防御模型上，三个目标换来什么 —— 相对黑盒基线衡量。</caption>
-              <thead><tr><th>指标</th><th>变化</th><th>解读</th></tr></thead>
-              <tbody>
-            <tr><td>ASR</td><td class="best">+28.94%</td><td>higher is better</td></tr>
-            <tr><td>Average queries</td><td class="best">−70.92%</td><td>fewer calls to the victim</td></tr>
-            <tr><td>Maximum queries</td><td>−69.21%</td><td>the worst case shrinks too</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“相比现有的黑盒攻击，我们的方法在无防御模型上达到 100% 的攻击成功率，平均查询数减少 52.95%。”</p>
+          <cite>摘要</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“在有防御的 DNN 模型上，我们的方法取得最高的攻击性能，相比候选方法查询数最高减少 70.92%。”</p>
+          <cite>摘要</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“去掉 Shuffle-based-crossover” 后在 WideResNet 上 ASR 掉到 92.60%，完整方法为 100.00% —— 这个算子最要紧。</p>
+          <cite>表 II</cite>
+        </blockquote>
+      </div>
+        <p class="q-note">这篇论文的定稿 PDF 未随仓库分发，因此这里直接引用原文措辞，不另行排版成表格。</p>
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig3_block_crossover.png" alt="" loading="lazy"><figcaption>块级交叉：两个父代交换的是空间区域，而不是单个像素。</figcaption></figure>
         <figure><img src="figures/fig4_pso_jump.png" alt="" loading="lazy"><figcaption>粒子群跳跃。没有它，种群会停在局部最优，预算全花在原地打转。</figcaption></figure>
