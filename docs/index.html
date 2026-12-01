@@ -74,23 +74,24 @@
           <tr><th>Setting</th><td>Black-box, label-only</td></tr>
       </table>
       <div class="tbl-stack">
+        <figure class="ptab narrow">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="Table II" loading="lazy"></a>
+          <figcaption><b>Table II.</b> Ablation: each operator removed in turn, on WideResNet and FDA.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="Table III" loading="lazy"></a>
+          <figcaption><b>Table III.</b> Defensive models on CIFAR-10: UD, WDM and ODEs.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="Table IV" loading="lazy"></a>
+          <figcaption><b>Table IV.</b> CIFAR-100: FDA and LTD.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="Table V" loading="lazy"></a>
+          <figcaption><b>Table V.</b> ImageNet: TLM and RAT.</figcaption>
+        </figure>
+      </div>
 
-      </div>
-      <div class="quotes">
-        <blockquote class="quote">
-          <p>“Our method can achieve an attack success rate of 100% with averagely 52.95% reduced queries in contrast to existing black-box attacks on nondefensive models.”</p>
-          <cite>Abstract</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“For defensive DNN models, our method can obtain top attack performance with the query reduction up to 70.92% comparing with the candidates.”</p>
-          <cite>Abstract</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“GAQA without Shuffle-based-crossover” drops to 92.60% ASR on WideResNet while the full method reaches 100.00% — the operator matters most.</p>
-          <cite>Table II</cite>
-        </blockquote>
-      </div>
-        <p class="q-note">The camera-ready PDF of this paper is not redistributed with the repository, so the numbers are quoted verbatim rather than re-typeset.</p>
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig3_block_crossover.png" alt="" loading="lazy"><figcaption>Block-level crossover: two parents exchange spatial regions instead of individual pixels.</figcaption></figure>
         <figure><img src="figures/fig4_pso_jump.png" alt="" loading="lazy"><figcaption>The PSO jump. Without it the population sits in a local optimum and the query budget is spent going nowhere.</figcaption></figure>

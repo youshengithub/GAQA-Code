@@ -74,23 +74,24 @@
           <tr><th>设定</th><td>黑盒，只给标签</td></tr>
       </table>
       <div class="tbl-stack">
+        <figure class="ptab narrow">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="表 II" loading="lazy"></a>
+          <figcaption><b>表 II.</b> 消融：逐个去掉算子，在 WideResNet 与 FDA 上。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="表 III" loading="lazy"></a>
+          <figcaption><b>表 III.</b> CIFAR-10 上的防御模型：UD、WDM、ODEs。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="表 IV" loading="lazy"></a>
+          <figcaption><b>表 IV.</b> CIFAR-100：FDA 与 LTD。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="表 V" loading="lazy"></a>
+          <figcaption><b>表 V.</b> ImageNet：TLM 与 RAT。</figcaption>
+        </figure>
+      </div>
 
-      </div>
-      <div class="quotes">
-        <blockquote class="quote">
-          <p>“相比现有的黑盒攻击，我们的方法在无防御模型上达到 100% 的攻击成功率，平均查询数减少 52.95%。”</p>
-          <cite>摘要</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“在有防御的 DNN 模型上，我们的方法取得最高的攻击性能，相比候选方法查询数最高减少 70.92%。”</p>
-          <cite>摘要</cite>
-        </blockquote>
-        <blockquote class="quote">
-          <p>“去掉 Shuffle-based-crossover” 后在 WideResNet 上 ASR 掉到 92.60%，完整方法为 100.00% —— 这个算子最要紧。</p>
-          <cite>表 II</cite>
-        </blockquote>
-      </div>
-        <p class="q-note">这篇论文的定稿 PDF 未随仓库分发，因此这里直接引用原文措辞，不另行排版成表格。</p>
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/fig3_block_crossover.png" alt="" loading="lazy"><figcaption>块级交叉：两个父代交换的是空间区域，而不是单个像素。</figcaption></figure>
         <figure><img src="figures/fig4_pso_jump.png" alt="" loading="lazy"><figcaption>粒子群跳跃。没有它，种群会停在局部最优，预算全花在原地打转。</figcaption></figure>
